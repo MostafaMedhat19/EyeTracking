@@ -145,6 +145,10 @@ Any other static server works too, e.g. `npx serve .` or the VS Code "Live Serve
 
 ## Using Eye Voice
 
+English is the default. Choose **العربية** before giving camera permission or use **Settings → Language** later. The browser remembers your choice. In Arabic the interface reads right to left. The left arrow still goes to the previous word and the right arrow to the next.
+
+The language controls the interface, built-in words and speech requests. Switching languages keeps the last spoken message as it was. Available voices and recognition support depend on your device. The offline matcher still checks English keywords and displays the suggested words in the selected language.
+
 1. **Grant camera access** on the start screen — video is processed locally and never recorded or uploaded.
 2. **Calibrate** — look at each of the 9 dots as they appear and hold steady; this builds your personal gaze model.
 3. **Navigate with your eyes**:
@@ -184,6 +188,7 @@ EyeTracking/
 │   └── accessibility.css      # Focus states, reduced-motion, a11y helpers
 ├── js/
 │   ├── app.js                 # Wires everything together, main frame loop
+│   ├── i18n.js                # English and Arabic labels and quick words
 │   ├── camera.js              # getUserMedia webcam setup
 │   ├── eyeTracking.js         # MediaPipe Face Landmarker integration
 │   ├── gazeEstimator.js       # Iris ratio → gaze vector, smoothing, direction

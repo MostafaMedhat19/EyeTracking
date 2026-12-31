@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Eye Voice — Assistive Communication</title>
+  <title data-i18n="title">Eye Voice — Assistive Communication</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231E293B'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%238B5CF6'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -10,31 +10,57 @@
 </head>
 <body>
   <div id="permissionScreen" class="permission-screen">
-    <main class="permission-card"><div class="eye-mark">◉</div><h1>Eye Voice</h1><p>Camera access is required for eye tracking. Video stays on this device and is never recorded or uploaded.</p><button id="startTracking" class="primary-action">START EYE TRACKING</button><p id="permissionMessage" class="notice" aria-live="polite"></p></main>
+    <main class="permission-card">
+      <div class="eye-mark">◉</div><h1 lang="en">Eye Voice</h1>
+      <button id="permissionLanguage" lang="ar">العربية</button>
+      <p data-i18n="permission">Camera access is required for eye tracking. Video stays on this device and is never recorded or uploaded.</p>
+      <button id="startTracking" class="primary-action" data-i18n="start">START EYE TRACKING</button>
+      <p id="permissionMessage" class="notice" aria-live="polite"></p>
+    </main>
   </div>
   <main id="app" class="app" hidden>
-    <header class="topbar"><div class="rec"><span></span> LIVE</div><h1>Eye Voice</h1><div id="trackingStatus" class="tracking-status">● STARTING TRACKING</div></header>
-    <section class="tracking-panel" aria-label="Eye tracking camera">
-      <div class="camera-heading"><span>RECORDING EYE MOTION</span><span id="cameraMessage" aria-live="polite">Starting camera…</span></div>
+    <header class="topbar"><div class="rec"><span></span><strong data-i18n="live">LIVE</strong></div><h1 lang="en">Eye Voice</h1><div id="trackingStatus" class="tracking-status">● STARTING TRACKING</div></header>
+    <section class="tracking-panel" data-label="camera" aria-label="Eye tracking camera">
+      <div class="camera-heading"><span data-i18n="motion">RECORDING EYE MOTION</span><span id="cameraMessage" aria-live="polite">Starting camera…</span></div>
       <div class="camera-layout">
-        <div class="direction up" data-direction="UP" data-gaze-target role="button" tabindex="0" aria-label="Start or stop listening"><span class="dir-icon">↑</span><span class="dir-label">Listen</span></div><div class="direction left" data-direction="LEFT" data-gaze-target role="button" tabindex="0" aria-label="Previous word"><span class="dir-icon">←</span><span class="dir-label">Prev</span></div>
-        <div class="camera-frame"><video id="webcam" autoplay playsinline muted aria-hidden="true"></video><canvas id="landmarkCanvas" aria-hidden="true"></canvas><div class="center-indicator" data-direction="CENTER">●</div></div>
-        <div class="direction right" data-direction="RIGHT" data-gaze-target role="button" tabindex="0" aria-label="Next word"><span class="dir-icon">→</span><span class="dir-label">Next</span></div><div class="direction down" data-direction="DOWN" data-gaze-target data-dwell-ms="3000" role="button" tabindex="0" aria-label="Select and speak word"><span class="dir-icon">↓</span><span class="dir-label">Select</span></div>
+        <div class="direction up" data-direction="UP" data-gaze-target role="button" tabindex="0" data-label="listenAction" aria-label="Start or stop listening"><span class="dir-icon">↑</span><span class="dir-label" data-i18n="listen">Listen</span></div><div class="direction left" data-direction="LEFT" data-gaze-target role="button" tabindex="0" data-label="previousWord" aria-label="Previous word"><span class="dir-icon">←</span><span class="dir-label" data-i18n="prev">Prev</span></div>
+        <div class="camera-frame"><video id="webcam" tabindex="-1" autoplay playsinline muted aria-hidden="true"></video><canvas id="landmarkCanvas" aria-hidden="true"></canvas><div class="center-indicator" data-direction="CENTER">●</div></div>
+        <div class="direction right" data-direction="RIGHT" data-gaze-target role="button" tabindex="0" data-label="nextWord" aria-label="Next word"><span class="dir-icon">→</span><span class="dir-label" data-i18n="next">Next</span></div><div class="direction down" data-direction="DOWN" data-gaze-target data-dwell-ms="3000" role="button" tabindex="0" data-label="speakWord" aria-label="Select and speak word"><span class="dir-icon">↓</span><span class="dir-label" data-i18n="select">Select</span></div>
       </div>
     </section>
-    <section class="message-section" aria-label="Current message">
-      <div class="message-content"><h2 class="section-label">MESSAGE</h2><output id="sentence" aria-live="polite">…</output></div>
-      <button id="clearMessage" class="clear-button" data-gaze-target data-action="clear" aria-label="Clear message">CLEAR</button>
+    <section class="message-section" data-label="currentMessage" aria-label="Current message">
+      <div class="message-content"><h2 class="section-label" data-i18n="message">MESSAGE</h2><output id="sentence" dir="auto" aria-live="polite">…</output></div>
+      <button id="clearMessage" class="clear-button" data-gaze-target data-action="clear" data-label="clearMessage" aria-label="Clear message" data-i18n="clear">CLEAR</button>
     </section>
-    <section class="actions" aria-label="Speech actions">
-      <button class="action-button listen" data-gaze-target data-action="listen"><span>🎙</span> LISTEN</button>
+    <section class="actions" data-label="actions" aria-label="Speech actions">
+      <button class="action-button listen" data-gaze-target data-action="listen"><span aria-hidden="true">🎙</span><strong data-i18n="listenButton">LISTEN</strong></button>
     </section>
     <p id="listenResult" class="listen-result" aria-live="polite"></p>
-    <section class="word-section carousel-section"><h2>QUICK WORDS</h2><div id="quickCarousel" class="word-carousel" aria-label="Quick words slider"></div><button id="quickSelect" class="carousel-select full-select" data-gaze-target data-dwell-ms="3000" data-carousel="quick" data-select="true" aria-label="Select and speak this word">SELECT &amp; SPEAK<span>🔊↓</span></button></section>
-    <section class="settings"><h2>SETTINGS</h2><label>Dwell time <select id="dwellTime"><option value="700">700 ms</option><option value="800">800 ms</option><option value="1000" selected>1000 ms</option><option value="1200">1200 ms</option><option value="1500">1500 ms</option></select></label><label>Sensitivity <select id="sensitivity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label class="switch-field" title="Auto-highlight each direction in turn — confirm with a deliberate long blink instead of looking around">Scanning mode<input id="scanningMode" type="checkbox"><span class="switch-track" aria-hidden="true"></span></label><label>Voice <select id="voiceSelect"></select></label><label>Language <select id="language"><option value="en-US">English</option><option value="ar-EG">Arabic</option></select></label><span class="settings-divider" aria-hidden="true"></span><label>Gemini API key <input id="geminiApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a new key"></label><span class="settings-divider" aria-hidden="true"></span><button id="recalibrate" data-gaze-target class="recalibrate">RECALIBRATE</button><button id="debugToggle" class="debug-toggle">Debug</button></section>
+    <section class="word-section carousel-section">
+      <h2 data-i18n="quickWords">QUICK WORDS</h2>
+      <div id="quickCarousel" class="word-carousel" role="group" data-label="slider" aria-label="Quick words slider">
+        <button class="carousel-control" data-gaze-target data-carousel="quick" data-step="-1" data-label="previousWord" aria-label="Previous word">←</button>
+        <div class="carousel-word" aria-live="polite" dir="auto"></div>
+        <button class="carousel-control" data-gaze-target data-carousel="quick" data-step="1" data-label="nextWord" aria-label="Next word">→</button>
+      </div>
+      <button id="quickSelect" class="carousel-select full-select" data-gaze-target data-dwell-ms="3000" data-carousel="quick" data-select="true" data-label="selectWord" aria-label="Select and speak this word"><strong data-i18n="speak">SELECT &amp; SPEAK</strong><span>🔊↓</span></button>
+    </section>
+    <section class="settings">
+      <h2 data-i18n="settings">SETTINGS</h2>
+      <label><span data-i18n="dwell">Dwell time</span><select id="dwellTime"><option value="700">700 ms</option><option value="800">800 ms</option><option value="1000" selected>1000 ms</option><option value="1200">1200 ms</option><option value="1500">1500 ms</option></select></label>
+      <label><span data-i18n="sensitivity">Sensitivity</span><select id="sensitivity"><option value="low" data-i18n="low">Low</option><option value="medium" selected data-i18n="medium">Medium</option><option value="high" data-i18n="high">High</option></select></label>
+      <label class="switch-field" title="Auto-highlight each direction in turn — confirm with a deliberate long blink instead of looking around"><span data-i18n="scanning">Scanning mode</span><input id="scanningMode" type="checkbox"><span class="switch-track" aria-hidden="true"></span></label>
+      <label><span data-i18n="voice">Voice</span><select id="voiceSelect"></select></label>
+      <label><span data-i18n="language">Language</span><select id="language"><option value="en-US" lang="en">English</option><option value="ar-EG" data-i18n="arabic">Arabic</option></select></label>
+      <span class="settings-divider" aria-hidden="true"></span>
+      <label><span data-i18n="key">Gemini API key</span><input id="geminiApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a new key"></label>
+      <span class="settings-divider" aria-hidden="true"></span>
+      <button id="recalibrate" data-gaze-target class="recalibrate" data-i18n="recalibrate">RECALIBRATE</button>
+      <button id="debugToggle" class="debug-toggle" data-i18n="debug">Debug</button>
+    </section>
     <aside id="debugPanel" class="debug-panel" hidden aria-live="polite"></aside>
   </main>
-  <div id="gazeCursor" aria-hidden="true"></div><div id="calibration" class="calibration" hidden><p id="calibrationText">Look at the dot</p><div id="calibrationDot"></div></div>
+  <div id="gazeCursor" aria-hidden="true"></div><div id="calibration" class="calibration" hidden><p id="calibrationText" data-i18n="dot">Look at the dot</p><div id="calibrationDot"></div></div>
   <script type="module" src="js/app.js?v=20260912-1"></script>
 </body>
 </html>
